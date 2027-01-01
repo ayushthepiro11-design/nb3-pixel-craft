@@ -22,7 +22,7 @@ from PIL import Image
 
 from weapons import WEAPONS, DIRS, RAMP_NAMES, render_weapon
 from iso_pixel import rot_z
-from hero import CELL, render_hero
+from hero import CELL, render_hero, FIRE_ANIM
 from hero import SKIN, HAIR, JACKET, PANTS, BOOTS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -81,13 +81,14 @@ def export_hero(meta, cycles, weapons, tag):
             frames = {}
             for r, dname in enumerate(DIR_ORDER):
                 for f in range(n):
-                    img, muzzle = render_hero(dname, cyc, f, weapon)
+                    img, fx = render_hero(dname, cyc, f, weapon)
                     sheet.paste(img, (f * CELL, r * CELL))
                     name = "%s_%02d.png" % (dname, f)
                     save(img, os.path.join(OUT, "hero", "%s_%s" % (cyc, wtag), name))
                     frames["%s_%d" % (dname, f)] = {
                         "bbox": bbox(img),
-                        "muzzle_px": list(muzzle) if muzzle else None,
+                        "muzzle_px": fx["muzzle_px"] if fx else None,
+                        "receiver_px": fx["receiver_px"] if fx else None,
                     }
             sheet_name = "hero_%s_%s.png" % (cyc, wtag)
             save(sheet, os.path.join(OUT, "hero", sheet_name))
@@ -124,11 +125,14 @@ def main():
 
     export_weapons(meta)
 
-    # Full animation coverage with the assault rifle + unarmed idle
-    export_hero(meta, [("idle", 4), ("walk", 8), ("aim", 2), ("fire", 2)], ["assault_rifle"], "")
+    # Core cycles with the assault rifle equipped, plus unarmed idle
+    export_hero(meta, [("idle", 4), ("walk", 8), ("aim", 2)], ["assault_rifle"], "")
     export_hero(meta, [("idle", 4)], [None, "pistol", "sniper_rifle", "lmg",
                                       "shotgun", "smg", "grenade_launcher",
                                       "missile_launcher"], "")
+    # Per-weapon fire animations (frame counts differ per weapon class)
+    for wid, _label, _desc, _ln, _b, _s, _c in WEAPONS:
+        export_hero(meta, [("fire", FIRE_ANIM[wid]["n"])], [wid], "")
 
     with open(os.path.join(OUT, "manifest.json"), "w") as fh:
         json.dump(meta, fh, indent=1)
