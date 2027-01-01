@@ -203,13 +203,20 @@ def get_prop(name):
 
 
 # ---------------------------------------------------------------- floor ----
-def paint_floor(base):
+def paint_floor(base, night=False):
     d = ImageDraw.Draw(base)
-    grass = ((52, 74, 44), (58, 82, 48))
-    grass_edge = (40, 58, 36)
-    dirt = ((110, 86, 58), (118, 92, 62))
-    stone = ((92, 90, 102), (100, 98, 110))
-    water = ((44, 84, 116), (52, 96, 130))
+    if night:
+        grass = ((34, 42, 52), (38, 47, 57))
+        grass_edge = (24, 30, 38)
+        dirt = ((62, 54, 50), (68, 60, 54))
+        stone = ((56, 54, 72), (62, 60, 78))
+        water = ((26, 46, 68), (30, 52, 76))
+    else:
+        grass = ((52, 74, 44), (58, 82, 48))
+        grass_edge = (40, 58, 36)
+        dirt = ((110, 86, 58), (118, 92, 62))
+        stone = ((92, 90, 102), (100, 98, 110))
+        water = ((44, 84, 116), (52, 96, 130))
     path_tiles = {(i, 7) for i in range(N)} | {(7, j) for j in range(N)}
     plaza = {(i, j) for i in (6, 7, 8) for j in (6, 7, 8)}
     pond = {(12 + k, 2 + q) for k in (0, 1) for q in (0, 1, 2)}
@@ -225,7 +232,8 @@ def paint_floor(base):
             else:
                 col = grass[(i + j) % 2]
             pts = [(cx - TW, cy), (cx, cy - TH), (cx + TW, cy), (cx, cy + TH)]
-            d.polygon(pts, fill=col, outline=grass_edge if (i, j) not in pond else (34, 66, 92))
+            outline = grass_edge if (i, j) not in pond else (24, 46, 66) if night else (34, 66, 92)
+            d.polygon(pts, fill=col, outline=outline)
     # pond rim highlight + plaza border
     for (i, j) in pond:
         cx, cy = tile_px(i, j)
@@ -294,11 +302,11 @@ PROP_LAYOUT = [
 
 
 def build_world(t, walk_frame, hero_tile, hero_dir_frames="walk_assault_rifle",
-                fire_frames=None, rocket=None):
+                fire_frames=None, rocket=None, night=False):
     """Compose one frame of the world at time t (ambient anim) with the hero
     standing at hero_tile (float tile coords). Returns the full RGBA canvas."""
-    cv = Image.new("RGBA", (CW, CH), (24, 20, 34, 255))
-    paint_floor(cv)
+    cv = Image.new("RGBA", (CW, CH), (16, 14, 24, 255) if night else (24, 20, 34, 255))
+    paint_floor(cv, night=night)
     d = ImageDraw.Draw(cv)
 
     hx, hy = tile_px(*hero_tile)
@@ -355,7 +363,12 @@ def build_world(t, walk_frame, hero_tile, hero_dir_frames="walk_assault_rifle",
             blit_entity(cv, img, px + ox, py)
             if name == "lamp":
                 flicker = 0.75 + 0.25 * math.sin(t * 1.7 + px)
-                glow(cv, px, py - int(3.1 * 6.0), 30, (255, 214, 140), int(70 * flicker))
+                if night:
+                    glow(cv, px, py - int(3.1 * 6.0), 46, (255, 214, 140), int(130 * flicker))
+                    dd = ImageDraw.Draw(cv, "RGBA")
+                    dd.ellipse((px - 58, py - 30, px + 58, py + 30), fill=(255, 214, 140, 42))
+                else:
+                    glow(cv, px, py - int(3.1 * 6.0), 30, (255, 214, 140), int(70 * flicker))
 
     # --- dust puffs at the hero's heels on foot-strike frames ---
     if fire_frames is None and walk_frame % 8 in (3, 7):
@@ -381,11 +394,16 @@ def build_world(t, walk_frame, hero_tile, hero_dir_frames="walk_assault_rifle",
         d.point((rx + 7, ry), fill=(252, 174, 76, 255))
         glow(cv, rx, ry, 10, (252, 174, 76), 70)
 
-    # --- drifting leaves / embers ---
+    # --- drifting leaves / embers (fireflies at night) ---
     for k in range(7):
         lx = (90 + k * 260 + t * (14 + 5 * k)) % (CW - 80) + 40
         ly = (150 + (k * 173) % 600 + 12 * math.sin(t * 0.9 + k))
-        d.ellipse((lx - 2, ly - 1, lx + 2, ly + 1), fill=(150, 142, 84, 160))
+        if night:
+            pulse = 0.6 + 0.4 * math.sin(t * 2.2 + k * 1.3)
+            glow(cv, lx, ly, 5, (232, 226, 140), int(150 * pulse))
+            d.ellipse((lx - 1, ly - 1, lx + 1, ly + 1), fill=(255, 246, 200, 255))
+        else:
+            d.ellipse((lx - 2, ly - 1, lx + 2, ly + 1), fill=(150, 142, 84, 160))
 
     return cv
 
@@ -473,7 +491,19 @@ def render_missile_strike():
     print("saved map_missile_strike.png")
 
 
+def render_night():
+    global FOOTPRINTS
+    tile = (7.4, 6.2)
+    FOOTPRINTS = []
+    cv = build_world(3.0, 0, tile, hero_dir_frames="idle_assault_rifle", night=True)
+    hx, hy = tile_px(*tile)
+    crop = cv.crop((int(hx) - 520, int(hy) - 420, int(hx) - 520 + 1280, int(hy) - 420 + 720))
+    crop.convert("RGB").save(os.path.join(SHOTS, "map_night_showcase.png"), optimize=True)
+    print("saved map_night_showcase.png")
+
+
 if __name__ == "__main__":
     render_showcase()
     render_missile_strike()
+    render_night()
     render_walk_gif()
