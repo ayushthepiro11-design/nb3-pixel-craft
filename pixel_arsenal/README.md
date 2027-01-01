@@ -73,6 +73,35 @@ sprite-cell FX — spawn it from `manifest.json → muzzle_px`.
   `map_missile_strike.png`, `map_night_showcase.png` and the animated
   `map_walk_SE.gif` patrol loop.
 
+## THEY ARE PIXELING — pure-2D wave-survival game (pygame-ce)
+
+`tools/game2d.py` is a playable **"They Are Coming"-style** zombie wave-defense
+game (mechanics tribute to OnHit Developments' game; all art & code original):
+
+- **One life, escalating days/waves** — each day has more waves; zombies grow
+  stronger every day; die and it's over (roguelike run).
+- **Barricade line** — zombies march in from the right and chew through it;
+  repair it mid-fight or let them through and fight in melee.
+- **Kill money → shop** — build intervals (skippable) between waves: ammo refill,
+  medkit, barricade repair, and gun unlocks by day (SMG → shotgun → sniper →
+  LMG → grenade launcher → missile launcher).
+- **Combat feel** — mouse aim (can't shoot behind, like the original), headshots
+  deal 2× with a star popup, **kick** knocks zombies down; kick a downed zombie
+  for a finisher; blood bursts, tracers, rocket + explosion, screen shake.
+- **Enemies** — walkers / runners / brutes (SpriteKiln side-view zombie, tinted
+  variants) with walk/attack/hurt/death clips.
+
+```
+python game2d.py          # scripted demo -> screenshots + GIF (headless)
+python game2d.py --play   # playable: A/D move, W jump, mouse aim, LMB shoot,
+                          # R reload, SPACE kick, 1-8 weapons, E repair,
+                          # 1-4 shop (numpad), TAB skip interval
+```
+
+Screenshots: `screenshots/engine2d_*.png` (build/shop, wave start, rifle,
+headshot, kick, runners, barricade fight, ATGM, game over) and
+`gifs/engine2d_gameplay.gif`.
+
 ## Live engine demo — pygame-ce × SpriteKiln
 
 `tools/game_demo.py` plays a scripted skirmish in a **real game engine**:

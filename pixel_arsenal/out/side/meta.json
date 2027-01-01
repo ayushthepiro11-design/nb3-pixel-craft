@@ -1,0 +1,616 @@
+{
+ "pivot": [
+  50,
+  78
+ ],
+ "cell": [
+  132,
+  96
+ ],
+ "sets": {
+  "idle": {
+   "frames": 4,
+   "weapon": null,
+   "per_frame": [
+    {
+     "muzzle": null,
+     "receiver": null
+    },
+    {
+     "muzzle": null,
+     "receiver": null
+    },
+    {
+     "muzzle": null,
+     "receiver": null
+    },
+    {
+     "muzzle": null,
+     "receiver": null
+    }
+   ]
+  },
+  "run": {
+   "frames": 8,
+   "weapon": "assault_rifle",
+   "per_frame": [
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      49
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      49
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    }
+   ]
+  },
+  "jump": {
+   "frames": 2,
+   "weapon": "assault_rifle",
+   "per_frame": [
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    }
+   ]
+  },
+  "kick": {
+   "frames": 2,
+   "weapon": null,
+   "per_frame": [
+    {
+     "muzzle": null,
+     "receiver": null
+    },
+    {
+     "muzzle": null,
+     "receiver": null
+    }
+   ]
+  },
+  "fire_pistol": {
+   "frames": 3,
+   "weapon": "pistol",
+   "per_frame": [
+    {
+     "muzzle": [
+      66,
+      43
+     ],
+     "receiver": [
+      52,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      68,
+      43
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      68,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    }
+   ]
+  },
+  "fire_smg": {
+   "frames": 4,
+   "weapon": "smg",
+   "per_frame": [
+    {
+     "muzzle": [
+      73,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      73,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      73,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      73,
+      45
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    }
+   ]
+  },
+  "fire_shotgun": {
+   "frames": 5,
+   "weapon": "shotgun",
+   "per_frame": [
+    {
+     "muzzle": [
+      77,
+      44
+     ],
+     "receiver": [
+      51,
+      49
+     ]
+    },
+    {
+     "muzzle": [
+      78,
+      44
+     ],
+     "receiver": [
+      52,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      79,
+      45
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      45
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      80,
+      45
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    }
+   ]
+  },
+  "fire_assault_rifle": {
+   "frames": 3,
+   "weapon": "assault_rifle",
+   "per_frame": [
+    {
+     "muzzle": [
+      78,
+      44
+     ],
+     "receiver": [
+      52,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      79,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      79,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    }
+   ]
+  },
+  "fire_sniper_rifle": {
+   "frames": 6,
+   "weapon": "sniper_rifle",
+   "per_frame": [
+    {
+     "muzzle": [
+      82,
+      44
+     ],
+     "receiver": [
+      50,
+      49
+     ]
+    },
+    {
+     "muzzle": [
+      83,
+      44
+     ],
+     "receiver": [
+      51,
+      49
+     ]
+    },
+    {
+     "muzzle": [
+      82,
+      42
+     ],
+     "receiver": [
+      50,
+      48
+     ]
+    },
+    {
+     "muzzle": [
+      82,
+      41
+     ],
+     "receiver": [
+      50,
+      47
+     ]
+    },
+    {
+     "muzzle": [
+      84,
+      42
+     ],
+     "receiver": [
+      52,
+      48
+     ]
+    },
+    {
+     "muzzle": [
+      85,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    }
+   ]
+  },
+  "fire_lmg": {
+   "frames": 4,
+   "weapon": "lmg",
+   "per_frame": [
+    {
+     "muzzle": [
+      81,
+      44
+     ],
+     "receiver": [
+      52,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      81,
+      44
+     ],
+     "receiver": [
+      52,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      81,
+      44
+     ],
+     "receiver": [
+      52,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      81,
+      44
+     ],
+     "receiver": [
+      52,
+      50
+     ]
+    }
+   ]
+  },
+  "fire_grenade_launcher": {
+   "frames": 4,
+   "weapon": "grenade_launcher",
+   "per_frame": [
+    {
+     "muzzle": [
+      74,
+      44
+     ],
+     "receiver": [
+      50,
+      49
+     ]
+    },
+    {
+     "muzzle": [
+      75,
+      44
+     ],
+     "receiver": [
+      52,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      76,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    },
+    {
+     "muzzle": [
+      77,
+      44
+     ],
+     "receiver": [
+      53,
+      50
+     ]
+    }
+   ]
+  },
+  "fire_missile_launcher": {
+   "frames": 6,
+   "weapon": "missile_launcher",
+   "per_frame": [
+    {
+     "muzzle": [
+      80,
+      39
+     ],
+     "receiver": [
+      46,
+      45
+     ]
+    },
+    {
+     "muzzle": [
+      81,
+      39
+     ],
+     "receiver": [
+      47,
+      45
+     ]
+    },
+    {
+     "muzzle": [
+      81,
+      39
+     ],
+     "receiver": [
+      48,
+      45
+     ]
+    },
+    {
+     "muzzle": [
+      82,
+      39
+     ],
+     "receiver": [
+      49,
+      45
+     ]
+    },
+    {
+     "muzzle": [
+      83,
+      39
+     ],
+     "receiver": [
+      49,
+      45
+     ]
+    },
+    {
+     "muzzle": [
+      83,
+      39
+     ],
+     "receiver": [
+      50,
+      45
+     ]
+    }
+   ]
+  }
+ },
+ "weapons": {
+  "pistol": {
+   "muzzle_px": [
+    70,
+    55
+   ],
+   "length_m": 3.55
+  },
+  "smg": {
+   "muzzle_px": [
+    79,
+    61
+   ],
+   "length_m": 5.2
+  },
+  "shotgun": {
+   "muzzle_px": [
+    82,
+    60
+   ],
+   "length_m": 5.5
+  },
+  "assault_rifle": {
+   "muzzle_px": [
+    87,
+    66
+   ],
+   "length_m": 6.7
+  },
+  "sniper_rifle": {
+   "muzzle_px": [
+    95,
+    71
+   ],
+   "length_m": 8.1
+  },
+  "lmg": {
+   "muzzle_px": [
+    91,
+    70
+   ],
+   "length_m": 7.4
+  },
+  "grenade_launcher": {
+   "muzzle_px": [
+    84,
+    66
+   ],
+   "length_m": 5.25
+  },
+  "missile_launcher": {
+   "muzzle_px": [
+    94,
+    76
+   ],
+   "length_m": 9.0
+  }
+ }
+}
