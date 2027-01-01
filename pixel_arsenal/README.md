@@ -67,9 +67,33 @@ sprite-cell FX — spawn it from `manifest.json → muzzle_px`.
   hero occludes him properly).
 - **Ambient walk effects:** heel-dust puffs on foot-strike frames, fading
   footprints, grass that sways as the hero passes, drifting leaves, lamp flicker.
+- **Night mode:** `map_night_showcase.png` — dark palette, bright lamp light
+  pools, fireflies.
 - Outputs: `screenshots/map_showcase.png`, `map_walk_effects.png`,
-  `map_missile_strike.png` (rocket in flight + impact) and the animated
+  `map_missile_strike.png`, `map_night_showcase.png` and the animated
   `map_walk_SE.gif` patrol loop.
+
+## Live engine demo — pygame-ce × SpriteKiln
+
+`tools/game_demo.py` plays a scripted skirmish in a **real game engine**:
+
+- **Engine:** [pygame-ce](https://github.com/pygame-community/pygame-ce) 2.5.9 —
+  the actively-developed community fork of pygame — run headless via the SDL
+  `dummy` video driver, rendering every frame at 1280×720@30fps.
+- **Enemy:** the **Marauder**, generated with
+  [SpriteKiln](https://github.com/LucasJRamos/spritekiln) 0.4.0 (procedural SDF
+  humanoid → animated 8-direction pixel art with an Aseprite-format atlas, JSON
+  metadata, normal + emissive maps). Its idle/walk/attack cycles are composited
+  into the fight; assets live in `out/external/marauder/`.
+- **Everything else** (scout, weapons, HUD icons, arena palette) comes from this
+  repo's own pipeline.
+- The demo walks both fighters in, trades rifle fire, takes a sword hit, blasts
+  with the shotgun, and finishes with an ATGM rocket — capturing 8 screenshots
+  (`screenshots/engine_*.png`) and an 88-frame gameplay GIF
+  (`gifs/engine_gameplay.gif`) straight from the engine's framebuffer.
+
+SpriteKiln is a GPL-licensed *tool*; the art it renders for us is our output
+(credited here), and this repo's own art remains CC0.
 
 ## Screenshots
 
