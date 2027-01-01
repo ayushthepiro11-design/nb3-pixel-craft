@@ -32,6 +32,23 @@ out/
   hero/<cycle>_<weapon>/<dir>_<frame>.png  individual frames
   manifest.json             cells, ground pivot, muzzle/grip anchors, palettes
 preview.html                open in a browser: animated player + all sheets
+screenshots/                mock 1280x720 gameplay captures (see below)
+```
+
+## Screenshots
+
+`tools/make_screens.py` composites the exported sprites into four 1280×720
+"game screenshots" of a mock iso shooter built on this pack:
+
+| File | Scene |
+| --- | --- |
+| `screenshots/gameplay_patrol.png` | arena patrol — hero walking (SE, assault rifle), weapon pickups on pads, red raider, full HUD (vitals, hotbar, ammo, minimap, wave/score) |
+| `screenshots/gameplay_combat.png` | firing shot — baked muzzle flash, tracer to target, impact burst, damage numbers, hit marker |
+| `screenshots/arsenal_loadout.png` | inventory screen — all 8 weapons with rarity frames, stats and EQUIPPED tag |
+| `screenshots/title_screen.png` | title screen — protagonist cast lineup + weapon rack |
+
+```bash
+/tmp/nb3venv/bin/python pixel_arsenal/tools/make_screens.py   # deterministic
 ```
 
 ## Roster
