@@ -31,9 +31,45 @@ out/
   hero/hero_<cycle>_<weapon>.png   sheet: row = direction, column = frame
   hero/<cycle>_<weapon>/<dir>_<frame>.png  individual frames
   manifest.json             cells, ground pivot, muzzle/grip anchors, palettes
-preview.html                open in a browser: animated player + all sheets
-screenshots/                mock 1280x720 gameplay captures (see below)
+preview.html                open in a browser: animation players + all sheets
+gifs/                       animated GIFs: per-weapon fire cycles, walk loop
+screenshots/                mock gameplay captures + map scenes (see below)
 ```
+
+## Per-weapon fire animations
+
+Every weapon class has its own firing cycle (recoil curve, flash timing,
+hand choreography and baked FX) instead of a shared generic recoil:
+
+| Weapon | Frames | Gesture & FX |
+| --- | --- | --- |
+| pistol | 3 | sharp snap kick, slide rack, brass eject |
+| SMG | 4 | fast double-tick shake, continuous brass |
+| shotgun | 5 | heavy kick, then the support hand racks the pump |
+| assault rifle | 3 | burst wobble |
+| sniper rifle | 6 | long recoil; right hand lifts & cycles the bolt |
+| LMG | 4 | belt-feed jitter + barrel heat shimmer pixels |
+| grenade launcher | 4 | drum spin (orbiting brass dot) + thump ring |
+| missile launcher | 6 | two-hand brace, big recoil, backblast ring, muzzle smoke |
+
+The ATGM rocket itself is a *map-level projectile* (see `tools/map.py`), not a
+sprite-cell FX — spawn it from `manifest.json → muzzle_px`.
+
+## World scene & ambient walk effects
+
+`tools/map.py` composes a 16×16 isometric arena from the same camera rules:
+
+- **Prop kit (14):** crates & stacks, barrels, sandbag walls, fences, lamp posts
+  (flickering glow), trees, rocks, ammo caches, medkit, weapon rack (with a rifle
+  on it), shooting target, flag, swayable grass tufts.
+- **Y-sorted painter's algorithm** — props, hero and enemies are depth-sorted by
+  ground position, so bodies never overlap incorrectly (a crate in front of the
+  hero occludes him properly).
+- **Ambient walk effects:** heel-dust puffs on foot-strike frames, fading
+  footprints, grass that sways as the hero passes, drifting leaves, lamp flicker.
+- Outputs: `screenshots/map_showcase.png`, `map_walk_effects.png`,
+  `map_missile_strike.png` (rocket in flight + impact) and the animated
+  `map_walk_SE.gif` patrol loop.
 
 ## Screenshots
 
@@ -58,10 +94,17 @@ screenshots/                mock 1280x720 gameplay captures (see below)
 - **Protagonist ("Scout"):** tactical scout with headband goggles, olive chest
   plate, amber bandolier, backpack. Cycles:
   - `idle` 4 frames (breathing), `walk` 8 frames (IK stride + bob),
-    `aim` 2 frames (sight breath), `fire` 2 frames (recoil + muzzle flash on frame 0).
-- Sheets are exported with the **assault rifle** equipped; `idle` is additionally
-  exported **unarmed** and with every other weapon class (pistol, SMG, shotgun,
-  sniper, LMG, grenade launcher, missile launcher).
+    `aim` 2 frames (sight breath), and a **per-weapon `fire` cycle** (see table).
+- Sheets are exported with the **assault rifle** equipped for movement cycles;
+  `idle` is additionally exported **unarmed** and with every other weapon class,
+  and `fire` is exported for **each of the 8 weapons**.
+
+## v1.1 visual-bug fixes
+
+- NE-facing muzzle flash pointed the wrong way (mirrored) — fixed.
+- E/W profile views were missing the eye pixel (hair covered the face) — fixed
+  with a cheek-sliver eye; back views (N/NE/NW) correctly have none.
+- Body-overlap depth issues solved at scene level via y-sorting in `map.py`.
 
 ## Using the sprites in an engine
 
