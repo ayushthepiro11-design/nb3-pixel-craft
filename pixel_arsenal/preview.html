@@ -133,6 +133,23 @@
 </section>
 
 <section>
+  <h2>THEY ARE PIXELING — pure-2D wave-survival (pygame-ce × SpriteKiln)</h2>
+  <p class="note" style="padding:0 32px">A playable <strong>"They Are Coming"-style</strong> tribute: zombie waves march on your
+     barricade, kill money buys ammo/medkits/repairs/weapon unlocks between waves,
+     headshots deal 2×, the <strong>kick</strong> knocks zombies down (downed + kick = finisher).
+     Side-view Scout sprites from this repo; walkers/runners/brutes are the SpriteKiln
+     side-view zombie in three tints. <code>game2d.py --play</code> is fully playable.</p>
+  <div class="grid" id="g2dshots"></div>
+  <div class="grid" style="padding-top:16px">
+    <div class="card">
+      <h3>Full 2D gameplay loop (engine GIF)</h3>
+      <div class="sub">100 frames captured from the running pygame-ce demo</div>
+      <img class="plain" src="gifs/engine2d_gameplay.gif" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
   <h2>Fire-cycle GIFs (SE view)</h2>
   <div class="grid" id="firegifs"></div>
 </section>
@@ -279,6 +296,21 @@ const engineShots = [
 const es = document.getElementById("engineshots");
 for (const [img, desc] of engineShots)
   es.appendChild(sheetCard(img.replace("engine_","").replace(".png","").replace(/_/g," "), desc, "screenshots/" + img));
+
+const g2dShots = [
+  ["engine2d_build.png","build interval — shop open (ammo / medkit / repair / unlocks)"],
+  ["engine2d_wave_start.png","wave banner: THEY ARE COMING!"],
+  ["engine2d_rifle.png","rifle tracer at the first walkers"],
+  ["engine2d_headshot.png","close-range headshot — 2× damage, blood"],
+  ["engine2d_kick.png","the kick — knockback into melee range"],
+  ["engine2d_runners.png","runners flood the line (day 2)"],
+  ["engine2d_barricade.png","zombies chewing the barricade"],
+  ["engine2d_missile.png","ATGM rocket in flight"],
+  ["engine2d_gameover.png","they got you — roguelike, one life"],
+];
+const g2 = document.getElementById("g2dshots");
+for (const [img, desc] of g2dShots)
+  g2.appendChild(sheetCard(img.replace("engine2d_","").replace(".png","").replace(/_/g," "), desc, "screenshots/" + img));
 </script>
 </body>
 </html>
