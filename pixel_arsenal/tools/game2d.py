@@ -285,7 +285,24 @@ class Game:
             inp["switch"] = SLOT_ORDER.index("missile_launcher")
         if 766 <= f < 800:
             inp["shoot"] = f % 12 == 0
-        # after 800: out of ammo/valour — the horde overruns the scout
+        if f == 804:
+            self.hp = 72                               # demo: take a scratch first
+        if f == 806:
+            inp["buy"] = 1                                  # medkit beat
+        if f == 812:
+            self.owned["sniper_rifle"] = True
+            self.ammo["sniper_rifle"] = 5
+            self.reserve["sniper_rifle"] = 25
+        if f == 816:
+            inp["switch"] = SLOT_ORDER.index("sniper_rifle")
+        if f == 820:  # demo cheat: brute weather
+            self.day = max(self.day, 3)
+            self.zombies.append(Zombie("brute", 1240, 3))
+        if 824 <= f < 1010:                                # sniper holds the line
+            inp["shoot"] = f % 10 == 0
+            inp["move"] = 1 if self.px < 110 else 0
+        # after 1010: out of ammo/valour — the horde overruns the scout
+        return inp
         return inp
 
     # ----------------- combat helpers -----------------
@@ -515,6 +532,8 @@ class Game:
                 if self.owned.get(wid):
                     self.slot = inp["switch"]
                     self.reload_t = 0
+            if inp["buy"] is not None:
+                self.buy(inp["buy"])
             if inp["reload"]:
                 self.start_reload()
             if inp["kick"]:
@@ -842,7 +861,7 @@ class Game:
             self.clip.append(Image.frombytes("RGB", (W, H), raw).resize((640, 360), Image.NEAREST))
 
     # ----------------- main loop -----------------
-    def run(self, frames=1300):
+    def run(self, frames=1500):
         self.reset()
         fired_beats = set()
         seen = dict(wave=False, runner=False, chew=False, head=False, kick=False,
@@ -897,6 +916,12 @@ class Game:
                      "engine2d_runners.png")
                 beat(any(p["kind"] == "rocket" for p in self.projects), "engine2d_missile.png")
                 beat(self.phase == "over" and f % 30 == 5, "engine2d_gameover.png")
+                beat(any(z.type == "brute" for z in self.zombies),
+                     "engine2d_brute.png")
+                beat(len(self.zombies) >= 6, "engine2d_horde.png")
+                beat(any("HP" in p[2] for p in self.pops), "engine2d_medkit.png")
+                beat(self.slot == SLOT_ORDER.index("sniper_rifle") and len(self.tracers) > 0,
+                     "engine2d_sniper.png")
                 self.grab()
             pygame.display.flip()
 
