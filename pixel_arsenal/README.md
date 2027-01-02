@@ -98,9 +98,9 @@ python game2d.py --play   # playable: A/D move, W jump, mouse aim, LMB shoot,
                           # 1-4 shop (numpad), TAB skip interval
 ```
 
-Screenshots: `screenshots/engine2d_*.png` (build/shop, wave start, rifle,
-headshot, kick, runners, barricade fight, ATGM, game over) and
-`gifs/engine2d_gameplay.gif`.
+Screenshots: `screenshots/engine2d_*.png` — build/shop, wave start, rifle,
+headshot, kick, runners, barricade fight, ATGM, medkit purchase, brute,
+sniper pierce, horde, game over — plus `gifs/engine2d_gameplay.gif`.
 
 ## Live engine demo — pygame-ce × SpriteKiln
 
